@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class GuiRenderStateMixin {
 
     @ModifyVariable(method = "addGuiElement", at = @At("HEAD"), ordinal = 0, argsOnly = true)
-    private GuiElementRenderState modifyElementState(GuiElementRenderState original) { return HudRenderer.render(original); }
+    private GuiElementRenderState modifyCommonState(GuiElementRenderState original) { return HudRenderer.render(original); }
 
     @ModifyVariable(method = "addItem", at = @At("HEAD"), ordinal = 0, argsOnly = true)
     private GuiItemRenderState modifyCustomState(GuiItemRenderState original) { return HudRenderer.render(original); }

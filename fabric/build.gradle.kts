@@ -11,7 +11,7 @@ repositories {
 dependencies {
     minecraft(libs.minecraft)
     implementation(libs.bundles.fabric)
-    implementation(project(":common"))
+    implementation(rootProject.project("common"))
 }
 
 tasks.withType<ProcessResources> {
@@ -20,20 +20,20 @@ tasks.withType<ProcessResources> {
 }
 
 loom.mods.maybeCreate("main").apply {
-    sourceSet(project.sourceSets.main.get())
-    sourceSet(project(":common").sourceSets.main.get())
+    sourceSet(sourceSets.main.get())
+    sourceSet(rootProject.project("common").sourceSets.main.get())
 }
 
 loom.runs.maybeCreate("client").apply {
     client()
-    ideConfigGenerated(true)
-    configName = "Fabric Client"
-    runDir = "run/client"
+    generateRunConfig = true
+    displayName = "Fabric Client"
+    runDirectory = file("run/client")
 }
 
 loom.runs.maybeCreate("server").apply {
     server()
-    ideConfigGenerated(true)
-    configName = "Fabric Server"
-    runDir = "run/server"
+    generateRunConfig = true
+    displayName = "Fabric Server"
+    runDirectory = file("run/server")
 }
