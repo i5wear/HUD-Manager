@@ -7,9 +7,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 
 import java.util.Map;
 import java.util.stream.Stream;
@@ -17,32 +17,32 @@ import java.util.stream.Stream;
 @Mod(value = "hudmanager", dist = Dist.CLIENT)
 public final class ClientEntry {
 
-    private static void modifyElement(RegisterGuiLayersEvent event) {
+    private static void modifyElement(RegisterHudLayersEvent event) {
         Stream.of(
-            Map.entry(VanillaGuiLayers.CROSSHAIR, ModOptions.INSTANCE.Crosshair),
-            Map.entry(VanillaGuiLayers.HOTBAR, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.PLAYER_HEALTH, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.ARMOR_LEVEL, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.FOOD_LEVEL, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.VEHICLE_HEALTH, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.AIR_LEVEL, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.CONTEXTUAL_INFO_BAR_BACKGROUND, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.EXPERIENCE_LEVEL, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.CONTEXTUAL_INFO_BAR, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.SELECTED_ITEM_NAME, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.SPECTATOR_TOOLTIP, ModOptions.INSTANCE.HotbarGroup),
-            Map.entry(VanillaGuiLayers.EFFECTS, ModOptions.INSTANCE.StatusEffect),
-            Map.entry(VanillaGuiLayers.BOSS_OVERLAY, ModOptions.INSTANCE.BossBar),
-            Map.entry(VanillaGuiLayers.SCOREBOARD_SIDEBAR, ModOptions.INSTANCE.Scoreboard),
-            Map.entry(VanillaGuiLayers.OVERLAY_MESSAGE, ModOptions.INSTANCE.ActionBar),
-            Map.entry(VanillaGuiLayers.TITLE, ModOptions.INSTANCE.ScreenTitle),
-            Map.entry(VanillaGuiLayers.TAB_LIST, ModOptions.INSTANCE.PlayerList)
+            Map.entry(VanillaHudLayers.CROSSHAIR, ModOptions.INSTANCE.Crosshair),
+            Map.entry(VanillaHudLayers.HOTBAR, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.PLAYER_HEALTH, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.ARMOR_LEVEL, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.FOOD_LEVEL, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.VEHICLE_HEALTH, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.AIR_LEVEL, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.CONTEXTUAL_INFO_BAR_BACKGROUND, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.EXPERIENCE_LEVEL, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.CONTEXTUAL_INFO_BAR, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.SELECTED_ITEM_NAME, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.SPECTATOR_TOOLTIP, ModOptions.INSTANCE.HotbarGroup),
+            Map.entry(VanillaHudLayers.EFFECTS, ModOptions.INSTANCE.StatusEffect),
+            Map.entry(VanillaHudLayers.BOSS_OVERLAY, ModOptions.INSTANCE.BossBar),
+            Map.entry(VanillaHudLayers.SCOREBOARD_SIDEBAR, ModOptions.INSTANCE.Scoreboard),
+            Map.entry(VanillaHudLayers.OVERLAY_MESSAGE, ModOptions.INSTANCE.ActionBar),
+            Map.entry(VanillaHudLayers.TITLE, ModOptions.INSTANCE.ScreenTitle),
+            Map.entry(VanillaHudLayers.TAB_LIST, ModOptions.INSTANCE.PlayerList)
         ).forEach(
             entry -> event.wrapLayer(
-                entry.getKey(), original -> (graphics, tracker) -> {
+                entry.getKey(), original -> graphics -> {
                     HudManager.CURRENT = entry.getValue();
                     if (HudManager.CURRENT.Display)
-                        original.render(graphics, tracker);
+                        original.render(graphics);
                     HudManager.CURRENT = HudManager.DEFAULT;
                 }
             )

@@ -23,10 +23,10 @@ public final class ClientEntry implements ClientModInitializer {
             Map.entry(VanillaHudElements.PLAYER_LIST, ModOptions.INSTANCE.PlayerList)
         ).forEach(
             entry -> HudElementRegistry.replaceElement(
-                entry.getKey(), original -> (graphics, tracker) -> {
+                entry.getKey(), original -> graphics -> {
                     HudManager.CURRENT = entry.getValue();
                     if (HudManager.CURRENT.Display)
-                        original.extractRenderState(graphics, tracker);
+                        original.extractRenderState(graphics);
                     HudManager.CURRENT = HudManager.DEFAULT;
                 }
             )
