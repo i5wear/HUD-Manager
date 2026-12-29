@@ -3,13 +3,6 @@ package com.github.i5wear.hudmanager.common.render;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fc;
 
-/**
- * <p> The core of HUD Manager. </p>
- * <p> Declares options for HUD elements. </p>
- * <p> Performs render state transformation. </p>
- *
- * @author i5wear
- */
 public class HudManager {
 
     public static HudManager DEFAULT = new HudManager();
